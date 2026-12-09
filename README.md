@@ -19,7 +19,8 @@ Empresas pueden registrarse y publicar vacantes de igual forma.
 
 | Módulo                   | Qué hace                                                                                                          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| Búsqueda (`/`)           | Lista de vacantes con búsqueda por texto y filtros de habilidades, jornada y origen. Los filtros viven en la URL. |
+| Portada (`/`)            | Qué es el proyecto, para quién es y cómo funciona, con cifras en vivo de las fuentes.                             |
+| Búsqueda (`/vacantes`)   | Lista de vacantes con búsqueda por texto y filtros de habilidades, jornada y origen. Los filtros viven en la URL. |
 | Detalle (`/vacante?id=`) | Descripción completa y cómo postularse (enlace a la fuente o contacto de la empresa).                             |
 | Cuentas (`/entrar`)      | Registro e inicio de sesión de estudiantes y empresas. Sesión en cookie httpOnly firmada (JWT).                   |
 | Perfil (`/perfil`)       | El estudiante guarda escuela, carrera, disponibilidad y habilidades. Con eso se arma la sección "Para ti".        |
@@ -38,7 +39,7 @@ src/
   scrapers/            una carpeta/archivo por fuente
 public/
   *.html               una página por módulo
-  css/estilos.css      tokens de diseño y estilos por capas (@layer)
+  css/estilos.css      tokens de diseño y estilos por capas (@layer); ver docs/DISENO.md
   js/                  módulos ES sin build: api, sesión, utilidades de UI, componentes y páginas
 tests/                 pruebas con vitest + supertest (usan prisma/test.db)
 ```
@@ -70,6 +71,7 @@ npm run format                    # formatea con Prettier
 | GET         | `/api/vacantes/:id`                                                              | Público       |
 | GET         | `/api/vacantes/recomendadas`                                                     | Estudiante    |
 | GET         | `/api/habilidades`                                                               | Público       |
+| GET         | `/api/estadisticas`                                                              | Público       |
 | POST        | `/api/auth/registro`, `/api/auth/login`, `/api/auth/logout`                      | Público       |
 | GET         | `/api/auth/yo`                                                                   | Con sesión    |
 | GET, PUT    | `/api/perfil`                                                                    | Estudiante    |

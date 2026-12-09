@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vacantes · Bolsa SJR</title>
+    <meta
+      name="description"
+      content="Busca vacantes en San Juan del Río por habilidad y horario. Para estudiantes de prepa, técnico y universidad."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script type="module" src="/js/paginas/vacantes.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera__barra">
+        <a class="marca" href="/" aria-label="Bolsa SJR, inicio"
+          ><span class="marca__cartulina">SJR</span><span class="marca__texto">Bolsa de trabajo</span></a
+        >
+        <nav class="nav" data-nav aria-label="Principal"></nav>
+      </div>
+    </header>
+
+    <main class="principal">
+      <section class="busqueda">
+        <div class="contenedor">
+          <form class="buscador" role="search" data-buscador>
+            <label class="buscador__frase" for="q">Busco trabajo de</label>
+            <input
+              class="buscador__entrada"
+              id="q"
+              name="q"
+              type="search"
+              placeholder="ventas, almacén…"
+              enterkeyhint="search"
+              spellcheck="false"
+            />
+          </form>
+
+          <div class="filtros" aria-label="Filtros">
+            <div class="filtros__habilidades selector-habilidades" data-selector-habilidades>
+              <label class="solo-lectores" for="habilidad">Filtrar por habilidad</label>
+              <input
+                class="control control--buscar"
+                id="habilidad"
+                placeholder="Agrega una habilidad: excel, inglés…"
+                data-entrada-habilidad
+              />
+            </div>
+
+            <fieldset class="segmentos" data-jornadas>
+              <legend class="solo-lectores">Jornada</legend>
+              <label class="segmento"
+                ><input type="radio" name="jornada" value="" checked /><span>Cualquier horario</span></label
+              >
+              <label class="segmento"
+                ><input type="radio" name="jornada" value="medio-tiempo" /><span>Medio tiempo</span></label
+              >
+              <label class="segmento"
+                ><input type="radio" name="jornada" value="tiempo-completo" /><span
+                  >Tiempo completo</span
+                ></label
+              >
+              <label class="segmento"
+                ><input type="radio" name="jornada" value="fines-de-semana" /><span
+                  >Fines de semana</span
+                ></label
+              >
+            </fieldset>
+
+            <div class="filtros__origen">
+              <label class="solo-lectores" for="fuente">Origen</label>
+              <select class="control control--compacto" id="fuente" name="fuente">
+                <option value="">Todas las fuentes</option>
+                <option value="plataforma">Publicadas aquí</option>
+                <option value="computrabajo">Computrabajo</option>
+                <option value="facebook">Facebook</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sugerencias" data-sugerencias hidden>
+            <span class="sugerencias__texto">Lo que más piden:</span>
+            <ul class="sugerencias__lista" data-sugerencias-lista></ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="contenedor">
+        <section class="para-ti" data-para-ti hidden aria-labelledby="titulo-para-ti">
+          <div class="seccion__cabecera">
+            <h2 id="titulo-para-ti">Subrayadas para ti</h2>
+            <a href="/perfil">Editar mis habilidades</a>
+          </div>
+          <div data-para-ti-contenido></div>
+        </section>
+
+        <section class="resultados" aria-labelledby="titulo-vacantes">
+          <div class="seccion__cabecera">
+            <h2 id="titulo-vacantes" data-resumen aria-live="polite">Vacantes</h2>
+            <button class="nav__enlace" type="button" data-quitar-filtros hidden>Quitar filtros</button>
+          </div>
+          <div data-resultados></div>
+          <nav class="paginacion" data-paginacion aria-label="Páginas" hidden></nav>
+        </section>
+      </div>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor pie__contenido">
+        <a class="pie__marca" href="/">Bolsa SJR</a>
+        <span>Vacantes de Computrabajo, grupos de Facebook y empresas de San Juan del Río.</span>
+        <a href="/#proyecto">Sobre el proyecto</a>
+      </div>
+    </footer>
+    <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+  </body>
+</html>

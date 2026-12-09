@@ -10,7 +10,7 @@ const $ = (selector) => document.querySelector(selector);
 function destinoSeguro(rol) {
   const siguiente = parametros.get("siguiente") ?? "";
   if (siguiente.startsWith("/") && !siguiente.startsWith("//")) return siguiente;
-  return rol === "empresa" ? "/empresa" : esRegistro ? "/perfil" : "/";
+  return rol === "empresa" ? "/empresa" : esRegistro ? "/perfil" : "/vacantes";
 }
 
 function configurarModo() {

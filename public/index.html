@@ -3,94 +3,239 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bolsa SJR · Trabajo para estudiantes en San Juan del Río</title>
+    <title>Bolsa SJR · El trabajo de San Juan del Río, en un solo lugar</title>
     <meta
       name="description"
-      content="Vacantes en San Juan del Río para estudiantes, filtradas por tus habilidades y tu horario."
+      content="Bolsa de trabajo para estudiantes de San Juan del Río. Junta las vacantes de Computrabajo, grupos de Facebook y empresas locales, y te muestra primero las que encajan contigo."
     />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
     />
     <link rel="stylesheet" href="/css/estilos.css" />
-    <script type="module" src="/js/paginas/inicio.js"></script>
+    <script type="module" src="/js/paginas/portada.js"></script>
   </head>
   <body>
     <header class="cabecera">
       <div class="contenedor cabecera__barra">
-        <a class="marca" href="/">Bolsa <span>SJR</span></a>
-        <nav class="nav" data-nav aria-label="Cuenta"></nav>
+        <a class="marca" href="/" aria-label="Bolsa SJR, inicio"
+          ><span class="marca__cartulina">SJR</span><span class="marca__texto">Bolsa de trabajo</span></a
+        >
+        <nav class="nav" data-nav aria-label="Principal"></nav>
       </div>
     </header>
 
-    <main class="principal contenedor">
-      <form class="buscador" role="search" data-buscador>
-        <label class="buscador__frase" for="q">Busco trabajo de</label>
-        <input
-          class="buscador__entrada"
-          id="q"
-          name="q"
-          type="search"
-          placeholder="ventas, almacén…"
-          enterkeyhint="search"
-          spellcheck="false"
-        />
-      </form>
-      <p class="resumen-busqueda" data-resumen aria-live="polite">Buscando vacantes en San Juan del Río…</p>
+    <main class="principal">
+      <!-- Portada -->
+      <section class="inicio" aria-labelledby="titulo-inicio">
+        <div class="contenedor inicio__rejilla">
+          <div class="inicio__texto">
+            <h1 id="titulo-inicio" class="letrero letrero--grande">
+              El trabajo de San&nbsp;Juan del&nbsp;Río, en un solo lugar.
+            </h1>
+            <p class="inicio__bajada">
+              Juntamos las vacantes de Computrabajo, de los grupos de empleo de Facebook y de empresas de la
+              ciudad. Tú dices qué sabes hacer y qué horario tienes libre; nosotros subrayamos las que te
+              quedan.
+            </p>
+            <div class="inicio__acciones">
+              <a class="boton boton--grande" href="/vacantes">Buscar vacantes</a>
+              <a class="boton boton--grande boton--secundario" href="/entrar?modo=registro"
+                >Crear mi solicitud</a
+              >
+            </div>
+            <p class="inicio__empresas">
+              ¿Contratas? <a href="/entrar?modo=registro&rol=empresa">Publica una vacante gratis</a>.
+            </p>
+          </div>
 
-      <div class="filtros">
-        <div class="campo selector-habilidades" data-selector-habilidades>
-          <label class="campo__etiqueta" for="habilidad">Habilidades</label>
-          <input
-            class="control"
-            id="habilidad"
-            placeholder="Escribe una y presiona Enter"
-            data-entrada-habilidad
-          />
+          <!-- El volante: el elemento memorable. Sus tiras son las habilidades más pedidas hoy. -->
+          <figure class="volante" aria-labelledby="volante-titulo">
+            <p class="volante__titulo" id="volante-titulo">Se solicita</p>
+            <p class="volante__cuerpo">gente que estudie y quiera trabajar en San Juan del Río</p>
+            <p class="volante__dato" data-volante-dato>
+              <span class="volante__numero" data-total>—</span>
+              <span>vacantes abiertas hoy</span>
+            </p>
+            <p class="volante__instruccion">Arranca la tuya:</p>
+            <ul class="volante__tiras" data-tiras aria-label="Habilidades más pedidas"></ul>
+          </figure>
         </div>
-        <div class="campo">
-          <label class="campo__etiqueta" for="jornada">Jornada</label>
-          <select class="control" id="jornada" name="jornada" data-filtro>
-            <option value="">Cualquiera</option>
-            <option value="medio-tiempo">Medio tiempo</option>
-            <option value="tiempo-completo">Tiempo completo</option>
-            <option value="fines-de-semana">Fines de semana</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label class="campo__etiqueta" for="fuente">Origen</label>
-          <select class="control" id="fuente" name="fuente" data-filtro>
-            <option value="">Todas</option>
-            <option value="plataforma">Publicadas aquí</option>
-            <option value="computrabajo">Computrabajo</option>
-            <option value="facebook">Facebook</option>
-          </select>
-        </div>
-      </div>
-
-      <section class="seccion para-ti" data-para-ti hidden aria-labelledby="titulo-para-ti">
-        <div class="seccion__cabecera">
-          <h2 id="titulo-para-ti">Para ti</h2>
-          <a href="/perfil">Editar mis habilidades</a>
-        </div>
-        <div data-para-ti-contenido></div>
       </section>
 
-      <section class="seccion" aria-labelledby="titulo-vacantes">
-        <h2 id="titulo-vacantes" class="solo-lectores">Vacantes</h2>
-        <div data-resultados><p class="cargando">Cargando vacantes…</p></div>
-        <nav class="paginacion" data-paginacion aria-label="Páginas" hidden></nav>
+      <!-- Por qué existe -->
+      <section class="bloque" id="proyecto" aria-labelledby="titulo-proyecto">
+        <div class="contenedor bloque__rejilla">
+          <h2 id="titulo-proyecto" class="letrero">
+            Las vacantes están en todos lados. Por eso las juntamos.
+          </h2>
+          <div class="bloque__texto">
+            <p>
+              En San Juan del Río los empleos se anuncian en cartulinas de aparador, en decenas de grupos de
+              Facebook y en portales donde la ciudad se pierde entre las vacantes de Querétaro capital.
+              Revisarlo todo cuesta horas que un estudiante entre clases no tiene.
+            </p>
+            <p>
+              Bolsa SJR hace esa revisión por ti: lee las fuentes cada seis horas, descarta lo que no es de
+              San Juan del Río y quita las vacantes que ya se cubrieron.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cómo funciona: es un proceso, por eso va numerado. -->
+      <section class="bloque bloque--papel" aria-labelledby="titulo-como">
+        <div class="contenedor">
+          <h2 id="titulo-como" class="letrero">Cómo funciona</h2>
+          <ol class="pasos">
+            <li class="paso">
+              <h3>Juntamos</h3>
+              <p>
+                Un programa revisa Computrabajo y los grupos de empleo de la ciudad cada seis horas. Las
+                vacantes que desaparecen de su fuente se borran solas.
+              </p>
+            </li>
+            <li class="paso">
+              <h3>Subrayas lo tuyo</h3>
+              <p>
+                Llena tu solicitud con tus habilidades y el horario que tienes libre. Las vacantes que
+                coinciden aparecen <mark>marcadas</mark> en la lista.
+              </p>
+            </li>
+            <li class="paso">
+              <h3>Te postulas donde se publicó</h3>
+              <p>
+                Te llevamos a la publicación original o al contacto de la empresa. No somos intermediarios y
+                no cobramos nada.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Para quién -->
+      <section class="bloque" aria-labelledby="titulo-quien">
+        <div class="contenedor">
+          <h2 id="titulo-quien" class="letrero">¿Para quién es?</h2>
+          <div class="publicos">
+            <article class="publico">
+              <h3>Estudiantes</h3>
+              <p>
+                De prepa, técnico o universidad —UTSJR, ITSJR, UAQ, CBTis y demás escuelas de la región— que
+                buscan su primer trabajo, uno de medio tiempo o algo para los fines de semana.
+              </p>
+              <a class="enlace-flecha" href="/entrar?modo=registro">Crear mi solicitud</a>
+            </article>
+            <article class="publico">
+              <h3>Empresas y negocios</h3>
+              <p>
+                Comercios, talleres e industrias de la ciudad que quieren contratar estudiantes. Publicar es
+                gratis y tu vacante aparece junto a las demás, marcada como publicada aquí.
+              </p>
+              <a class="enlace-flecha" href="/entrar?modo=registro&rol=empresa">Publicar una vacante</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fuentes en vivo -->
+      <section class="bloque bloque--papel" aria-labelledby="titulo-fuentes">
+        <div class="contenedor bloque__rejilla">
+          <div>
+            <h2 id="titulo-fuentes" class="letrero">De dónde salen</h2>
+            <p class="bloque__nota" data-actualizado>Contando vacantes…</p>
+          </div>
+          <dl class="cuenta" data-cuenta>
+            <div class="cuenta__fila">
+              <dt>Computrabajo</dt>
+              <dd data-fuente="computrabajo">—</dd>
+            </div>
+            <div class="cuenta__fila">
+              <dt>Grupos de Facebook</dt>
+              <dd data-fuente="facebook">—</dd>
+            </div>
+            <div class="cuenta__fila">
+              <dt>Publicadas aquí por empresas</dt>
+              <dd data-fuente="plataforma">—</dd>
+            </div>
+            <div class="cuenta__fila cuenta__fila--total">
+              <dt>Total</dt>
+              <dd data-total>—</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Preguntas -->
+      <section class="bloque" aria-labelledby="titulo-preguntas">
+        <div class="contenedor bloque__rejilla">
+          <h2 id="titulo-preguntas" class="letrero">Preguntas frecuentes</h2>
+          <div class="preguntas">
+            <details>
+              <summary>¿Cuesta algo?</summary>
+              <p>No. Es gratis para estudiantes y para empresas.</p>
+            </details>
+            <details>
+              <summary>¿Necesito cuenta para ver vacantes?</summary>
+              <p>
+                No. La cuenta solo sirve para guardar tus habilidades y tu horario, y así ver primero las
+                vacantes que te quedan.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cómo sé si una vacante sigue abierta?</summary>
+              <p>
+                Las de Computrabajo se borran en cuanto desaparecen del portal. Las de Facebook se borran a
+                los 15 días de publicadas, porque ahí nadie las quita. Aun así, confirma con la empresa antes
+                de ir.
+              </p>
+            </details>
+            <details>
+              <summary>¿Me pueden pedir dinero para contratarme?</summary>
+              <p>
+                Una vacante legítima nunca te cobra por entrevistarte o contratarte. Si te piden un pago por
+                adelantado, por un curso o por "uniforme", no sigas.
+              </p>
+            </details>
+            <details>
+              <summary>¿Quién hizo esto?</summary>
+              <p>
+                Es un proyecto escolar de Programación Web, hecho para y por estudiantes de San Juan del Río.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cierre: regresa a la acción principal -->
+      <section class="cierre" aria-labelledby="titulo-cierre">
+        <div class="contenedor">
+          <form class="buscador buscador--cierre" action="/vacantes" method="get" role="search">
+            <label class="buscador__frase" id="titulo-cierre" for="q-cierre">Busco trabajo de</label>
+            <input
+              class="buscador__entrada"
+              id="q-cierre"
+              name="q"
+              type="search"
+              placeholder="ventas, almacén…"
+              enterkeyhint="search"
+              spellcheck="false"
+            />
+            <button class="boton boton--grande" type="submit">Buscar</button>
+          </form>
+        </div>
       </section>
     </main>
 
     <footer class="pie">
-      <div class="contenedor">
-        Vacantes reunidas de Computrabajo, grupos de Facebook y empresas de San Juan del Río. Se actualizan
-        cada 6 horas.
+      <div class="contenedor pie__contenido">
+        <a class="pie__marca" href="/">Bolsa SJR</a>
+        <span>Vacantes de Computrabajo, grupos de Facebook y empresas de San Juan del Río.</span>
+        <a href="/#proyecto">Sobre el proyecto</a>
       </div>
     </footer>
-    <p class="aviso" data-aviso role="status" aria-live="polite"></p>
   </body>
 </html>

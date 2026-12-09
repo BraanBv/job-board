@@ -23,24 +23,24 @@ export async function pintarCabecera() {
   if (!nav) return;
   const usuario = await obtenerSesion();
 
-  const enlace = (href, texto, clase = "boton boton--texto") => el("a", { href, clase, texto });
-  const botonSalir = el("button", {
-    type: "button",
-    clase: "boton boton--texto",
-    texto: "Salir",
-    onClick: salir,
-  });
+  const aqui = window.location.pathname;
+  /** Enlace de navegación; marca la página actual para lectores de pantalla y estilos. */
+  const enlace = (href, texto, clase = "nav__enlace") =>
+    el("a", { href, clase, texto, "aria-current": aqui === href ? "page" : undefined });
+  const botonSalir = el("button", { type: "button", clase: "nav__enlace", texto: "Salir", onClick: salir });
+  const vacantes = enlace("/vacantes", "Vacantes");
 
   if (!usuario) {
     reemplazar(
       nav,
+      vacantes,
       enlace("/entrar", "Entrar"),
-      enlace("/entrar?modo=registro&rol=empresa", "Publicar vacante", "boton boton--secundario"),
+      enlace("/entrar?modo=registro&rol=empresa", "Publicar vacante", "boton boton--chico"),
     );
   } else if (usuario.rol === "estudiante") {
-    reemplazar(nav, enlace("/perfil", "Mi perfil"), botonSalir);
+    reemplazar(nav, vacantes, enlace("/perfil", "Mi solicitud"), botonSalir);
   } else {
-    reemplazar(nav, enlace("/empresa", "Mis vacantes"), botonSalir);
+    reemplazar(nav, vacantes, enlace("/empresa", "Mis vacantes"), botonSalir);
   }
 }
 

@@ -3,7 +3,8 @@ import { el, reemplazar } from "../ui.js";
 
 /** @type {Promise<string[]> | undefined} */
 let sugerencias;
-const cargarSugerencias = () => (sugerencias ??= api("/habilidades").catch(() => []));
+/** Habilidades conocidas, de la más pedida a la menos. Se piden una sola vez por página. */
+export const cargarSugerencias = () => (sugerencias ??= api("/habilidades").catch(() => []));
 
 const normalizar = (texto) => texto.replace(/,/g, " ").replace(/\s+/g, " ").trim().toLowerCase();
 

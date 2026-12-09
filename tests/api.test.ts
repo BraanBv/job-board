@@ -171,6 +171,13 @@ describe("búsqueda y recomendaciones", () => {
     expect(r.body[0].coincidencias).toHaveLength(1);
   });
 
+  it("resume cuántas vacantes hay por fuente y qué habilidades piden más", async () => {
+    const r = await request(app).get("/api/estadisticas").expect(200);
+    expect(r.body).toMatchObject({ total: 3, porFuente: { computrabajo: 2, facebook: 1 } });
+    expect(r.body.actualizadoEn).toEqual(expect.any(String));
+    expect(r.body.habilidadesTop).toEqual(expect.arrayContaining(["ventas", "excel", "soldadura"]));
+  });
+
   it("responde 404 en JSON para una vacante inexistente", async () => {
     const r = await request(app).get("/api/vacantes/99999").expect(404);
     expect(r.body.error).toMatch(/no encontrad/);

@@ -1,6 +1,6 @@
 import { api } from "../api.js";
-import { filaVacante } from "../componentes/filaVacante.js";
-import { crearSelectorHabilidades } from "../componentes/selectorHabilidades.js";
+import { esqueletoVacantes, filaVacante } from "../componentes/filaVacante.js";
+import { crearSelectorHabilidades, cargarSugerencias } from "../componentes/selectorHabilidades.js";
 import { obtenerSesion, pintarCabecera } from "../sesion.js";
 import { debounce, el, reemplazar } from "../ui.js";
 
@@ -8,14 +8,20 @@ const $ = (selector) => document.querySelector(selector);
 const nodos = {
   buscador: $("[data-buscador]"),
   q: $("#q"),
-  jornada: $("#jornada"),
+  jornadas: $("[data-jornadas]"),
   fuente: $("#fuente"),
   resumen: $("[data-resumen]"),
+  quitarFiltros: $("[data-quitar-filtros]"),
   resultados: $("[data-resultados]"),
   paginacion: $("[data-paginacion]"),
   paraTi: $("[data-para-ti]"),
   paraTiContenido: $("[data-para-ti-contenido]"),
+  sugerencias: $("[data-sugerencias]"),
+  sugerenciasLista: $("[data-sugerencias-lista]"),
 };
+
+const SIN_FILTROS = { q: "", habilidades: [], jornada: "", fuente: "" };
+const MAX_SUGERENCIAS = 6;
 
 /** Los filtros viven en la URL para poder compartir la búsqueda y usar "atrás". */
 function leerFiltros() {
@@ -51,38 +57,62 @@ const selector = crearSelectorHabilidades($("[data-selector-habilidades]"), {
   alCambiar: (habilidades) => actualizar({ habilidades }),
 });
 
+const hayFiltros = () =>
+  Boolean(filtros.q || filtros.habilidades.length || filtros.jornada || filtros.fuente);
+
 function pintarControles() {
   // No pisar lo que el usuario está escribiendo (p. ej. un espacio al final).
   if (document.activeElement !== nodos.q) nodos.q.value = filtros.q;
-  nodos.jornada.value = filtros.jornada;
+  nodos.jornadas.querySelector(`input[value="${filtros.jornada}"]`).checked = true;
   nodos.fuente.value = filtros.fuente;
   selector.fijar(filtros.habilidades);
-}
-
-function hayFiltros() {
-  return Boolean(filtros.q || filtros.habilidades.length || filtros.jornada || filtros.fuente);
+  nodos.quitarFiltros.hidden = !hayFiltros();
+  pintarSugerencias();
 }
 
 function textoResumen(total) {
   const vacantes = total === 1 ? "1 vacante" : `${total.toLocaleString("es-MX")} vacantes`;
-  return hayFiltros() ? `${vacantes} con esos filtros` : `${vacantes} en San Juan del Río`;
+  return hayFiltros() ? `${vacantes} con esos filtros` : `${vacantes} disponibles`;
+}
+
+/** Atajos con las habilidades más pedidas; un clic las agrega como filtro. */
+let masPedidas = [];
+function pintarSugerencias() {
+  const disponibles = masPedidas.filter((h) => !filtros.habilidades.includes(h)).slice(0, MAX_SUGERENCIAS);
+  nodos.sugerencias.hidden = disponibles.length === 0;
+  reemplazar(
+    nodos.sugerenciasLista,
+    ...disponibles.map((h) =>
+      el(
+        "li",
+        null,
+        el("button", {
+          type: "button",
+          clase: "sugerencia",
+          texto: h,
+          onClick: () => actualizar({ habilidades: [...filtros.habilidades, h] }),
+        }),
+      ),
+    ),
+  );
 }
 
 function pintarVacio() {
   return el(
     "div",
     { clase: "vacio" },
+    el("p", { clase: "vacio__titulo", texto: hayFiltros() ? "Sin resultados" : "Aún no hay vacantes" }),
     el("p", {
       texto: hayFiltros()
-        ? "No hay vacantes con esos filtros. Quita una habilidad o busca con otra palabra."
-        : "Todavía no hay vacantes guardadas. Se agregan solas cada pocas horas.",
+        ? "Ninguna vacante cumple todos los filtros. Quita una habilidad o busca con otra palabra."
+        : "Las vacantes se agregan solas cada pocas horas. Vuelve más tarde.",
     }),
     hayFiltros() &&
       el("button", {
         type: "button",
         clase: "boton boton--secundario",
         texto: "Quitar filtros",
-        onClick: () => actualizar({ q: "", habilidades: [], jornada: "", fuente: "" }),
+        onClick: () => actualizar(SIN_FILTROS),
       }),
   );
 }
@@ -131,6 +161,7 @@ function pintarResultados() {
 async function cargarVacantes() {
   const id = ++ultimaPeticion;
   nodos.resultados.setAttribute("aria-busy", "true");
+  if (!ultimaRespuesta) reemplazar(nodos.resultados, esqueletoVacantes());
   try {
     const respuesta = await api(`/vacantes?${aQuery(filtros)}`);
     if (id !== ultimaPeticion) return; // llegó una búsqueda más nueva
@@ -138,7 +169,7 @@ async function cargarVacantes() {
     pintarResultados();
   } catch (error) {
     if (id !== ultimaPeticion) return;
-    nodos.resumen.textContent = "";
+    nodos.resumen.textContent = "Vacantes";
     reemplazar(nodos.resultados, el("p", { clase: "alerta", role: "alert", texto: error.message }));
     nodos.paginacion.hidden = true;
   } finally {
@@ -149,7 +180,8 @@ async function cargarVacantes() {
 /** Cambia filtros, refleja la URL y vuelve a buscar. Cualquier filtro nuevo regresa a la página 1. */
 function actualizar(cambios, { historial = "replace" } = {}) {
   filtros = { ...filtros, pagina: 1, ...cambios };
-  const url = `${window.location.pathname}${aQuery(filtros) ? `?${aQuery(filtros)}` : ""}`;
+  const query = aQuery(filtros);
+  const url = `${window.location.pathname}${query ? `?${query}` : ""}`;
   window.history[historial === "push" ? "pushState" : "replaceState"](null, "", url);
   pintarControles();
   cargarVacantes();
@@ -169,8 +201,8 @@ async function cargarParaTi() {
       nodos.paraTiContenido,
       el(
         "div",
-        { clase: "vacio" },
-        el("p", { texto: "Agrega tus habilidades y te mostramos aquí las vacantes que encajan contigo." }),
+        { clase: "para-ti__vacio" },
+        el("p", { texto: "Agrega tus habilidades y aquí verás las vacantes que encajan contigo." }),
         el("a", { href: "/perfil", clase: "boton", texto: "Completar mi perfil" }),
       ),
     );
@@ -178,7 +210,7 @@ async function cargarParaTi() {
     reemplazar(
       nodos.paraTiContenido,
       el("p", {
-        clase: "cargando",
+        clase: "para-ti__vacio",
         texto: "Por ahora ninguna vacante pide tus habilidades. Prueba agregar otras en tu perfil.",
       }),
     );
@@ -206,8 +238,9 @@ nodos.buscador.addEventListener("submit", (e) => {
   e.preventDefault();
   actualizar({ q: nodos.q.value.trim() });
 });
-nodos.jornada.addEventListener("change", () => actualizar({ jornada: nodos.jornada.value }));
+nodos.jornadas.addEventListener("change", (e) => actualizar({ jornada: e.target.value }));
 nodos.fuente.addEventListener("change", () => actualizar({ fuente: nodos.fuente.value }));
+nodos.quitarFiltros.addEventListener("click", () => actualizar(SIN_FILTROS));
 window.addEventListener("popstate", () => {
   filtros = leerFiltros();
   pintarControles();
@@ -218,6 +251,10 @@ window.addEventListener("popstate", () => {
 pintarCabecera();
 pintarControles();
 cargarVacantes();
+cargarSugerencias().then((lista) => {
+  masPedidas = lista;
+  pintarSugerencias();
+});
 cargarParaTi().catch(() => {
   // Las recomendaciones son opcionales; la lista general sigue funcionando.
   nodos.paraTi.hidden = true;

@@ -1,49 +1,85 @@
 import { api } from "../api.js";
-import { nombreFuente } from "../catalogos.js";
-import { listaHabilidades, metaVacante } from "../componentes/filaVacante.js";
+import { JORNADAS, nombreFuente } from "../catalogos.js";
+import { cuandoSePublico, listaHabilidades, tituloVacante } from "../componentes/filaVacante.js";
+import { suavizarMayusculas } from "../formato.js";
 import { obtenerSesion, pintarCabecera } from "../sesion.js";
 import { el, reemplazar } from "../ui.js";
 
 const contenedor = document.querySelector("[data-detalle]");
-const volver = () => el("a", { href: "/", clase: "detalle__volver", texto: "Volver a las vacantes" });
+const volver = () => el("a", { href: "/vacantes", clase: "detalle__volver", texto: "Volver a las vacantes" });
 
 const pareceCorreo = (texto) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texto);
 const pareceUrl = (texto) => /^https?:\/\//i.test(texto);
 
-/** Cómo postularse: enlace a la fuente original o el contacto que dejó la empresa. */
-function bloquePostular(v) {
+/** La acción principal: enlace a la fuente original o el contacto que dejó la empresa. */
+function accionPostular(v) {
   if (v.fuente !== "plataforma") {
     // La URL viene de un sitio externo: solo se enlaza si es http(s).
     if (!pareceUrl(v.url)) return null;
     return el(
       "div",
-      { clase: "detalle__postular" },
-      el("p", { texto: `Esta vacante se publicó en ${nombreFuente(v.fuente)}. Ahí puedes postularte.` }),
+      { clase: "postular" },
       el("a", {
         href: v.url,
-        clase: "boton",
+        clase: "boton boton--ancho",
         target: "_blank",
         rel: "noopener noreferrer",
         texto: `Postularme en ${nombreFuente(v.fuente)}`,
       }),
+      el("p", { clase: "postular__nota", texto: "Se abre en una pestaña nueva." }),
     );
   }
 
   const contacto = v.contacto ?? "";
-  let accion = el("p", { texto: contacto });
   if (pareceCorreo(contacto)) {
-    accion = el("a", { href: `mailto:${contacto}`, clase: "boton", texto: `Escribir a ${contacto}` });
-  } else if (pareceUrl(contacto)) {
-    accion = el("a", {
-      href: contacto,
-      clase: "boton",
-      target: "_blank",
-      rel: "noopener noreferrer",
-      texto: "Postularme",
-    });
+    return el(
+      "div",
+      { clase: "postular" },
+      el("a", { href: `mailto:${contacto}`, clase: "boton boton--ancho", texto: "Enviar correo" }),
+      el("p", { clase: "postular__nota", texto: contacto }),
+    );
   }
+  if (pareceUrl(contacto)) {
+    return el(
+      "div",
+      { clase: "postular" },
+      el("a", {
+        href: contacto,
+        clase: "boton boton--ancho",
+        target: "_blank",
+        rel: "noopener noreferrer",
+        texto: "Postularme",
+      }),
+    );
+  }
+  return el(
+    "div",
+    { clase: "postular" },
+    el("p", { clase: "postular__titulo", texto: "Cómo postularte" }),
+    el("p", { texto: contacto }),
+  );
+}
 
-  return el("div", { clase: "detalle__postular" }, el("h2", { texto: "Cómo postularte" }), accion);
+/** Ficha lateral con los datos clave y la acción de postularse. */
+function ficha(v) {
+  const dato = (termino, valor) => (valor ? [el("dt", { texto: termino }), el("dd", { texto: valor })] : []);
+
+  return el(
+    "aside",
+    { clase: "ficha", "aria-label": "Resumen de la vacante" },
+    v.salario
+      ? el("p", { clase: "ficha__salario" }, el("mark", { texto: v.salario }))
+      : el("p", { clase: "ficha__salario ficha__salario--vacio", texto: "Sueldo no publicado" }),
+    el(
+      "dl",
+      { clase: "ficha__datos" },
+      ...dato("Ubicación", v.ubicacion),
+      ...dato("Jornada", JORNADAS[v.jornada]),
+      ...dato("Publicada", cuandoSePublico(v)),
+      ...dato("Origen", nombreFuente(v.fuente)),
+    ),
+    accionPostular(v),
+  );
 }
 
 async function iniciar() {
@@ -57,17 +93,40 @@ async function iniciar() {
   try {
     const [vacante, usuario] = await Promise.all([api(`/vacantes/${id}`), obtenerSesion()]);
     const delPerfil = usuario?.rol === "estudiante" ? new Set((await api("/perfil")).habilidades) : new Set();
+    const titulo = tituloVacante(vacante);
 
-    document.title = `${vacante.titulo} · Bolsa SJR`;
+    document.title = `${titulo} · Bolsa SJR`;
     reemplazar(
       contenedor,
       volver(),
-      el("h1", { texto: vacante.titulo }),
-      metaVacante(vacante),
-      vacante.salario && el("p", { clase: "detalle__salario", texto: vacante.salario }),
-      listaHabilidades(vacante.habilidades, delPerfil),
-      vacante.descripcion && el("div", { clase: "detalle__descripcion", texto: vacante.descripcion }),
-      bloquePostular(vacante),
+      // Orden en el DOM: encabezado, ficha, cuerpo. En móvil la acción de postularse
+      // queda justo debajo del título; en escritorio la ficha se acomoda a la derecha.
+      el(
+        "div",
+        { clase: "detalle__rejilla" },
+        el(
+          "header",
+          { clase: "detalle__encabezado" },
+          el("p", {
+            clase: "detalle__empresa",
+            texto: suavizarMayusculas(vacante.empresa ?? "Empresa confidencial"),
+          }),
+          el("h1", { texto: titulo }),
+          listaHabilidades(vacante.habilidades, delPerfil),
+        ),
+        ficha(vacante),
+        el(
+          "div",
+          { clase: "detalle__cuerpo" },
+          el("h2", { clase: "detalle__subtitulo", texto: "Descripción" }),
+          vacante.descripcion
+            ? el("div", { clase: "detalle__descripcion", texto: vacante.descripcion })
+            : el("p", {
+                clase: "detalle__sin-descripcion",
+                texto: "La fuente no incluyó una descripción. Consulta los detalles al postularte.",
+              }),
+        ),
+      ),
     );
   } catch (error) {
     const mensaje =

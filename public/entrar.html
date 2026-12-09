@@ -4,11 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Entrar · Bolsa SJR</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
     />
     <link rel="stylesheet" href="/css/estilos.css" />
     <script type="module" src="/js/paginas/entrar.js"></script>
@@ -16,19 +17,21 @@
   <body>
     <header class="cabecera">
       <div class="contenedor cabecera__barra">
-        <a class="marca" href="/">Bolsa <span>SJR</span></a>
+        <a class="marca" href="/" aria-label="Bolsa SJR, inicio"
+          ><span class="marca__cartulina">SJR</span><span class="marca__texto">Bolsa de trabajo</span></a
+        >
       </div>
     </header>
 
     <main class="principal contenedor">
       <div class="entrar">
-        <h1 data-titulo>Entra a tu cuenta</h1>
-        <p class="campo__ayuda" data-subtitulo>Para ver vacantes que encajan con tus habilidades.</p>
+        <h1 class="letrero" data-titulo>Entra a tu cuenta</h1>
+        <p class="hoja__bajada" data-subtitulo>Para ver subrayadas las vacantes que encajan contigo.</p>
 
         <form class="formulario" data-formulario novalidate>
           <p class="alerta" data-errores role="alert" hidden></p>
 
-          <fieldset class="opciones" data-solo-registro hidden>
+          <fieldset class="opciones opciones--rol" data-solo-registro hidden>
             <legend>Crear cuenta como</legend>
             <label class="opcion"
               ><input type="radio" name="rol" value="estudiante" checked /><span>Estudiante</span></label
@@ -38,31 +41,35 @@
             >
           </fieldset>
 
-          <div class="campo" data-solo-registro hidden>
-            <label class="campo__etiqueta" for="nombre" data-etiqueta-nombre>Tu nombre</label>
-            <input class="control" id="nombre" name="nombre" autocomplete="name" />
-          </div>
+          <div class="solicitud">
+            <div class="campo" data-solo-registro hidden>
+              <label class="campo__etiqueta" for="nombre" data-etiqueta-nombre>Tu nombre</label>
+              <input class="control" id="nombre" name="nombre" autocomplete="name" />
+            </div>
 
-          <div class="campo">
-            <label class="campo__etiqueta" for="email">Correo</label>
-            <input class="control" id="email" name="email" type="email" autocomplete="email" required />
-          </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="email">Correo</label>
+              <input class="control" id="email" name="email" type="email" autocomplete="email" required />
+            </div>
 
-          <div class="campo">
-            <label class="campo__etiqueta" for="password">Contraseña</label>
-            <input
-              class="control"
-              id="password"
-              name="password"
-              type="password"
-              autocomplete="current-password"
-              required
-            />
-            <p class="campo__ayuda" data-solo-registro hidden>Al menos 8 caracteres.</p>
+            <div class="campo">
+              <label class="campo__etiqueta" for="password">Contraseña</label>
+              <input
+                class="control"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
           </div>
+          <p class="campo__ayuda" data-solo-registro hidden>
+            La contraseña debe tener al menos 8 caracteres.
+          </p>
 
           <div class="formulario__acciones">
-            <button class="boton" type="submit" data-enviar>Entrar</button>
+            <button class="boton boton--ancho" type="submit" data-enviar>Entrar</button>
           </div>
         </form>
 

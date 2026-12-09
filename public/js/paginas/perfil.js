@@ -39,6 +39,11 @@ async function iniciar() {
   const selector = crearSelectorHabilidades(document.querySelector("[data-selector-habilidades]"), {
     inicial: perfil.habilidades,
   });
+  document.querySelector("[data-fecha]").textContent = new Date().toLocaleDateString("es-MX", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
   formulario.hidden = false;
 
   formulario.addEventListener("submit", async (e) => {
@@ -50,7 +55,7 @@ async function iniciar() {
       );
       llenar(guardado);
       selector.fijar(guardado.habilidades);
-      avisar("Perfil guardado");
+      avisar("Solicitud guardada");
     } catch (error) {
       mostrarErrores(formulario, error);
     }

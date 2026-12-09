@@ -6,7 +6,7 @@
   "description": "Bolsa de trabajo para estudiantes de San Juan del Río",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts",
+    "start": "node dist/server.js",
     "build": "tsc -p tsconfig.build.json",
     "scrape": "tsx src/scripts/scrapear.ts",
     "fb:login": "tsx src/scrapers/facebook/login.ts",
@@ -31,6 +31,7 @@
     "jsonwebtoken": "^9.0.3",
     "node-cron": "^4.6.0",
     "playwright": "^1.65.2",
+    "prisma": "^6.19.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -41,7 +42,6 @@
     "@types/node-cron": "^3.0.11",
     "@types/supertest": "^7.2.1",
     "prettier": "^3.10.2",
-    "prisma": "^6.19.3",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

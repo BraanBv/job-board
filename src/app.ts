@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import helmet from "helmet";
 import { fileURLToPath } from "node:url";
+import { config } from "./config.js";
 import { leerSesion } from "./http/autenticacion.js";
 import { manejadorErrores, rutaApiInexistente } from "./http/errores.js";
 import { rutasAuth } from "./http/rutas/auth.js";
@@ -17,6 +18,9 @@ export function crearApp() {
   const app = express();
 
   app.disable("x-powered-by");
+  // En producción corre detrás del proxy de la plataforma: la IP real (límite de intentos)
+  // y el HTTPS (cookie secure) vienen en las cabeceras X-Forwarded-*.
+  if (config.produccion) app.set("trust proxy", 1);
   app.use(helmet());
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());

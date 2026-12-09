@@ -61,6 +61,27 @@ Otros comandos:
 npm test                          # pruebas
 npm run typecheck                 # revisión de tipos (TypeScript estricto)
 npm run format                    # formatea con Prettier
+npm run build && npm start        # compila a dist/ y corre como en producción
+```
+
+## Despliegue (Render)
+
+El repo incluye un `Dockerfile` y un blueprint `render.yaml`:
+
+1. En [render.com](https://render.com), **New → Blueprint** y elige este repositorio.
+2. Render crea el servicio `bolsa-sjr` con un disco de 1 GB en `/var/data` para la base SQLite
+   y genera `JWT_SECRET` automáticamente. El disco requiere el plan _Starter_.
+3. Al arrancar se crean las tablas (`prisma db push`) y, si la base está vacía, se hace la primera
+   lectura de Computrabajo. Después el cron actualiza cada 6 horas.
+
+En producción solo corre Computrabajo (`SCRAPER_FUENTES=computrabajo`): el scraper de Facebook
+necesita una sesión iniciada y un navegador, y se queda para uso local.
+
+Para probar la imagen en tu máquina:
+
+```bash
+docker build -t bolsa-sjr .
+docker run --rm -p 3000:3000 -e JWT_SECRET=algo-largo -v bolsa-datos:/var/data bolsa-sjr
 ```
 
 ## API

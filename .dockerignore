@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.env
+.env.*
+.fb-sesion
+prisma/*.db
+prisma/*.db-journal
+tests
+docs
+.claude
+*.log

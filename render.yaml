@@ -1,0 +1,21 @@
+# Blueprint de Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: bolsa-sjr
+    runtime: docker
+    # El disco persistente (para SQLite) requiere un plan de pago.
+    plan: starter
+    region: ohio
+    branch: main
+    healthCheckPath: /api/salud
+    disk:
+      name: datos
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SCRAPER_FUENTES
+        value: computrabajo
+      - key: CRON_SCRAPER
+        value: "0 */6 * * *"

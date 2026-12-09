@@ -19,6 +19,8 @@ export const config = {
   produccion,
   puerto: Number(process.env.PORT ?? 3000),
   cronScraper: process.env.CRON_SCRAPER ?? "0 */6 * * *",
+  // Fuentes que corre el cron, separadas por coma. Vacío = todas.
+  fuentesProgramadas: lista(process.env.SCRAPER_FUENTES),
 
   sesion: {
     secreto: secretoJwt(),

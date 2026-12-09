@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mi perfil · Bolsa SJR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script type="module" src="/js/paginas/perfil.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera__barra">
+        <a class="marca" href="/">Bolsa <span>SJR</span></a>
+        <nav class="nav" data-nav aria-label="Cuenta"></nav>
+      </div>
+    </header>
+
+    <main class="principal contenedor">
+      <div class="perfil">
+        <h1>Mi perfil</h1>
+        <p>Tus habilidades y tu horario deciden qué vacantes te mostramos primero.</p>
+
+        <form class="formulario" data-formulario novalidate hidden>
+          <p class="alerta" data-errores role="alert" hidden></p>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="nombre">Nombre</label>
+            <input class="control" id="nombre" name="nombre" autocomplete="name" required />
+          </div>
+
+          <div class="formulario__fila">
+            <div class="campo">
+              <label class="campo__etiqueta" for="escuela">Escuela</label>
+              <input class="control" id="escuela" name="escuela" placeholder="UTSJR, UAQ, CBTis 145…" />
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="carrera">Carrera</label>
+              <input class="control" id="carrera" name="carrera" />
+            </div>
+          </div>
+
+          <div class="formulario__fila">
+            <div class="campo">
+              <label class="campo__etiqueta" for="semestre">Semestre o cuatrimestre</label>
+              <input
+                class="control"
+                id="semestre"
+                name="semestre"
+                type="number"
+                min="1"
+                max="14"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="telefono">Teléfono</label>
+              <input class="control" id="telefono" name="telefono" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+
+          <fieldset class="opciones">
+            <legend>¿Cuánto tiempo puedes trabajar?</legend>
+            <label class="opcion"
+              ><input type="radio" name="disponibilidad" value="" checked /><span>Me adapto</span></label
+            >
+            <label class="opcion"
+              ><input type="radio" name="disponibilidad" value="medio-tiempo" /><span
+                >Medio tiempo</span
+              ></label
+            >
+            <label class="opcion"
+              ><input type="radio" name="disponibilidad" value="tiempo-completo" /><span
+                >Tiempo completo</span
+              ></label
+            >
+            <label class="opcion"
+              ><input type="radio" name="disponibilidad" value="fines-de-semana" /><span
+                >Fines de semana</span
+              ></label
+            >
+          </fieldset>
+
+          <div class="campo selector-habilidades" data-selector-habilidades>
+            <label class="campo__etiqueta" for="habilidad">Habilidades</label>
+            <p class="campo__ayuda" id="ayuda-habilidades">
+              Escribe una y presiona Enter. Por ejemplo: excel, inglés, ventas.
+            </p>
+            <input
+              class="control"
+              id="habilidad"
+              aria-describedby="ayuda-habilidades"
+              data-entrada-habilidad
+            />
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="resumen">Sobre ti</label>
+            <textarea
+              class="control"
+              id="resumen"
+              name="resumen"
+              maxlength="1000"
+              placeholder="Qué has hecho, qué te interesa aprender."
+            ></textarea>
+          </div>
+
+          <div class="formulario__acciones">
+            <button class="boton" type="submit">Guardar perfil</button>
+            <a class="boton boton--secundario" href="/">Ver vacantes</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+  </body>
+</html>

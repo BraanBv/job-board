@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// SQLite para desarrollo. Para producción cambia a "postgresql" o "mysql"
+// y ajusta DATABASE_URL en .env.
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  rol          String // "estudiante" | "empresa" (validado en src/dominio/roles.ts)
+  nombre       String
+  creadoEn     DateTime @default(now())
+
+  perfil  PerfilEstudiante?
+  empresa Empresa?
+}
+
+model PerfilEstudiante {
+  id             Int     @id @default(autoincrement())
+  usuarioId      Int     @unique
+  usuario        Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  carrera        String  @default("")
+  escuela        String  @default("")
+  semestre       Int?
+  habilidades    String  @default("") // separadas por coma, en minúsculas
+  disponibilidad String? // "medio-tiempo" | "tiempo-completo" | "fines-de-semana"
+  resumen        String?
+  telefono       String?
+}
+
+model Empresa {
+  id          Int       @id @default(autoincrement())
+  usuarioId   Int       @unique
+  usuario     Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  nombre      String
+  descripcion String?
+  sitioWeb    String?
+  vacantes    Vacante[]
+}
+
+model Vacante {
+  id          Int      @id @default(autoincrement())
+  fuente      String // "computrabajo", "facebook", "plataforma"
+  idExterno   String // id de la vacante en la fuente
+  titulo      String
+  empresa     String?
+  ubicacion   String?
+  salario     String?
+  descripcion String?
+  habilidades String   @default("") // separadas por coma, en minúsculas
+  url         String
+  publicada   String? // texto tal cual lo da la fuente ("Hace 3 horas")
+  jornada     String? // solo vacantes publicadas en la plataforma
+  contacto    String? // cómo postularse (vacantes de la plataforma)
+  creadaEn    DateTime @default(now()) // primera vez que la vimos
+  vistaEn     DateTime @default(now()) // última vez que seguía publicada
+
+  // Solo para vacantes publicadas por empresas registradas.
+  empresaId     Int?
+  empresaDuena  Empresa? @relation(fields: [empresaId], references: [id], onDelete: Cascade)
+
+  @@unique([fuente, idExterno])
+  @@index([fuente, vistaEn])
+  @@index([empresaId])
+}

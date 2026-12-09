@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bolsa SJR · Trabajo para estudiantes en San Juan del Río</title>
+    <meta
+      name="description"
+      content="Vacantes en San Juan del Río para estudiantes, filtradas por tus habilidades y tu horario."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script type="module" src="/js/paginas/inicio.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera__barra">
+        <a class="marca" href="/">Bolsa <span>SJR</span></a>
+        <nav class="nav" data-nav aria-label="Cuenta"></nav>
+      </div>
+    </header>
+
+    <main class="principal contenedor">
+      <form class="buscador" role="search" data-buscador>
+        <label class="buscador__frase" for="q">Busco trabajo de</label>
+        <input
+          class="buscador__entrada"
+          id="q"
+          name="q"
+          type="search"
+          placeholder="ventas, almacén…"
+          enterkeyhint="search"
+          spellcheck="false"
+        />
+      </form>
+      <p class="resumen-busqueda" data-resumen aria-live="polite">Buscando vacantes en San Juan del Río…</p>
+
+      <div class="filtros">
+        <div class="campo selector-habilidades" data-selector-habilidades>
+          <label class="campo__etiqueta" for="habilidad">Habilidades</label>
+          <input
+            class="control"
+            id="habilidad"
+            placeholder="Escribe una y presiona Enter"
+            data-entrada-habilidad
+          />
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="jornada">Jornada</label>
+          <select class="control" id="jornada" name="jornada" data-filtro>
+            <option value="">Cualquiera</option>
+            <option value="medio-tiempo">Medio tiempo</option>
+            <option value="tiempo-completo">Tiempo completo</option>
+            <option value="fines-de-semana">Fines de semana</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label class="campo__etiqueta" for="fuente">Origen</label>
+          <select class="control" id="fuente" name="fuente" data-filtro>
+            <option value="">Todas</option>
+            <option value="plataforma">Publicadas aquí</option>
+            <option value="computrabajo">Computrabajo</option>
+            <option value="facebook">Facebook</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="seccion para-ti" data-para-ti hidden aria-labelledby="titulo-para-ti">
+        <div class="seccion__cabecera">
+          <h2 id="titulo-para-ti">Para ti</h2>
+          <a href="/perfil">Editar mis habilidades</a>
+        </div>
+        <div data-para-ti-contenido></div>
+      </section>
+
+      <section class="seccion" aria-labelledby="titulo-vacantes">
+        <h2 id="titulo-vacantes" class="solo-lectores">Vacantes</h2>
+        <div data-resultados><p class="cargando">Cargando vacantes…</p></div>
+        <nav class="paginacion" data-paginacion aria-label="Páginas" hidden></nav>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="contenedor">
+        Vacantes reunidas de Computrabajo, grupos de Facebook y empresas de San Juan del Río. Se actualizan
+        cada 6 horas.
+      </div>
+    </footer>
+    <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+  </body>
+</html>

@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Base de datos local y sesión de Facebook (contiene cookies de tu cuenta)
+prisma/*.db
+prisma/*.db-journal
+.fb-sesion/

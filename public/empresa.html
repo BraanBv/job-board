@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mis vacantes · Bolsa SJR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+    <script type="module" src="/js/paginas/empresa.js"></script>
+  </head>
+  <body>
+    <header class="cabecera">
+      <div class="contenedor cabecera__barra">
+        <a class="marca" href="/">Bolsa <span>SJR</span></a>
+        <nav class="nav" data-nav aria-label="Cuenta"></nav>
+      </div>
+    </header>
+
+    <main class="principal contenedor panel-empresa">
+      <section aria-labelledby="titulo-mis-vacantes">
+        <h1 id="titulo-mis-vacantes">Mis vacantes</h1>
+        <div data-lista><p class="cargando">Cargando tus vacantes…</p></div>
+      </section>
+
+      <section class="formulario-vacante" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario" data-titulo-formulario>Publicar vacante</h2>
+        <form class="formulario" data-formulario novalidate>
+          <p class="alerta" data-errores role="alert" hidden></p>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="titulo">Puesto</label>
+            <input class="control" id="titulo" name="titulo" placeholder="Auxiliar de almacén" required />
+          </div>
+
+          <div class="formulario__fila">
+            <div class="campo">
+              <label class="campo__etiqueta" for="jornada">Jornada</label>
+              <select class="control" id="jornada" name="jornada">
+                <option value="medio-tiempo">Medio tiempo</option>
+                <option value="tiempo-completo">Tiempo completo</option>
+                <option value="fines-de-semana">Fines de semana</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label class="campo__etiqueta" for="salario">Sueldo</label>
+              <input class="control" id="salario" name="salario" placeholder="$2,500 semanales" />
+            </div>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="ubicacion">Ubicación</label>
+            <input class="control" id="ubicacion" name="ubicacion" placeholder="San Juan del Río, Qro." />
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="descripcion">Descripción</label>
+            <textarea
+              class="control"
+              id="descripcion"
+              name="descripcion"
+              maxlength="5000"
+              placeholder="Actividades, horario, requisitos y prestaciones."
+            ></textarea>
+          </div>
+
+          <div class="campo selector-habilidades" data-selector-habilidades>
+            <label class="campo__etiqueta" for="habilidad">Habilidades que pides</label>
+            <p class="campo__ayuda" id="ayuda-habilidades">
+              Escribe una y presiona Enter. También detectamos algunas en la descripción.
+            </p>
+            <input
+              class="control"
+              id="habilidad"
+              aria-describedby="ayuda-habilidades"
+              data-entrada-habilidad
+            />
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="contacto">Cómo postularse</label>
+            <input
+              class="control"
+              id="contacto"
+              name="contacto"
+              placeholder="Correo, WhatsApp o enlace"
+              required
+            />
+          </div>
+
+          <div class="formulario__acciones">
+            <button class="boton" type="submit" data-enviar>Publicar vacante</button>
+            <button class="boton boton--secundario" type="button" data-cancelar hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+  </body>
+</html>
